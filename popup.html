@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        width: 290px;
+        padding: 12px;
+        margin: 0;
+        color: #111827;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .title {
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .toggle {
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: none;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        color: #fff;
+        background: #6b7280;
+      }
+      .toggle.on {
+        background: #16a34a;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 8px;
+      }
+      .key-row {
+        display: flex;
+        gap: 6px;
+        margin-top: 4px;
+      }
+      input {
+        width: 100%;
+        padding: 7px 8px;
+        box-sizing: border-box;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+      .key-row input {
+        flex: 1;
+      }
+      button.sec {
+        padding: 7px 9px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background: #f9fafb;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .hint {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #4b5563;
+        line-height: 1.4;
+      }
+      #status {
+        margin-top: 6px;
+        font-size: 11px;
+        color: #059669;
+        min-height: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div class="title">Gemini Ctrl+Q</div>
+      <button id="toggleBtn" class="toggle" type="button">TẮT</button>
+    </div>
+
+    <label for="apiKey">Gemini API Key</label>
+    <div class="key-row">
+      <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off" />
+      <button id="showBtn" class="sec" type="button">Hiện</button>
+      <button id="saveBtn" class="sec" type="button">Lưu</button>
+    </div>
+
+    <label for="modelInput">Model</label>
+    <input id="modelInput" type="text" value="gemini-hydrogen" />
+
+    <div id="status"></div>
+    <div class="hint">Khi bật: bôi đen đoạn cần hỏi rồi bấm <b>Ctrl+Q</b>.</div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
